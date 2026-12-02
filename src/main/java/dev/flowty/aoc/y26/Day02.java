@@ -27,7 +27,7 @@ public class Day02 {
                     cur = WAYPOINTS[(i + cost) % WAYPOINTS.length];
                 }
 
-                COST.computeIfAbsent(src, s -> new HashMap<>()).put(dst, cost);
+                COST.computeIfAbsent(src, _ -> new HashMap<>()).put(dst, cost);
             }
         }
     }
