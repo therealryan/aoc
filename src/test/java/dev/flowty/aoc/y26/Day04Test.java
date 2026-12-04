@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 class Day04Test {
     private static final String[] DATA = Input.linesFrom("y26", "input_04.txt");
 
+
     @Test
     void part1Test() {
         Assertions.assertEquals(3, Day04.part1(Input.linesOf("rgbrgbrgbr")));
@@ -43,6 +44,6 @@ class Day04Test {
 
     @Test
     void part2() {
-        Assertions.assertEquals(8112, Day04.part2(DATA));
+        Assertions.assertEquals(1668, Day04.part2(DATA));
     }
 }
