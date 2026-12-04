@@ -1,5 +1,8 @@
 package dev.flowty.aoc.y26;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.HashSet;
 import java.util.PriorityQueue;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -11,7 +14,7 @@ class Day04 {
     static int part1(String[] data) {
         int result = 0;
         for (String barcode : data) {
-            result += minPattern(barcode).length();
+            result += consumingMinPattern(barcode).length();
         }
         return result;
     }
@@ -20,11 +23,49 @@ class Day04 {
         return part1(new String[]{String.join("", data)});
     }
 
+    private static String consumingMinPattern(String barcode) {
+        if (barcode.matches("\\?+")) {
+            return "r";
+        }
+        Deque<Character> remaining = barcode.chars().mapToObj(i -> (char) i).collect(Collectors.toCollection(ArrayDeque::new));
+        Set<Character> palette = new HashSet<>(remaining);
+        palette.remove('?');
+
+//        System.out.println("for " + barcode);
+
+        PriorityQueue<String> patterns = new PriorityQueue<>(comparing(String::length));
+        patterns.add("");
+        while (!patterns.isEmpty()) {
+            String pattern = patterns.remove();
+//            System.out.println(" " + pattern);
+            if (matches(barcode, pattern)) {
+//                System.out.println("  match!");
+                return pattern;
+            } else if (matches(barcode.substring(0, pattern.length()), pattern)) {
+//                System.out.println("  maybe match!");
+                Character next = barcode.charAt(pattern.length());
+                if (next == '?') {
+//                    System.out.println("    branching to " + palette);
+                    palette.stream().map(c -> pattern + c).forEach(patterns::add);
+                } else {
+//                    System.out.println("    next is " + next);
+                    patterns.add(pattern + next);
+                }
+            } else {
+//                System.out.println("  no match!");
+            }
+//            System.out.println("  lopping with " + patterns);
+        }
+
+        throw new IllegalStateException(barcode + " " + patterns);
+    }
+
     private static String minPattern(String barcode) {
         if (barcode.matches("\\?+")) {
             return "r";
         }
         Set<Character> palette = barcode.chars().mapToObj(i -> (char) i).collect(Collectors.toSet());
+        palette.remove('?');
         PriorityQueue<String> patterns = new PriorityQueue<>(comparing(String::length));
         patterns.add("");
 

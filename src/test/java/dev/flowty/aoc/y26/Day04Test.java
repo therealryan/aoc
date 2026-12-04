@@ -40,4 +40,9 @@ class Day04Test {
                 + "?????\n"
                 + "?r??v?r")));
     }
+
+    @Test
+    void part2() {
+        Assertions.assertEquals(8112, Day04.part2(DATA));
+    }
 }
