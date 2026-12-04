@@ -1,12 +1,12 @@
 package dev.flowty.aoc.y26;
 
-public class Day03 {
+class Day03 {
 
     /**
      * For each tree in the grid, iterate from there to the right edge of
      * the grid and check if a square with that edge length exists
      */
-    public static int part1(String[] data) {
+    static int part1(String[] data) {
         Grid grid = new Grid(data);
         int squares = 0;
         for (int x = 0; x < grid.width(); x++) {
@@ -27,7 +27,7 @@ public class Day03 {
      * For each tree in the grid, iterate over the grid points in the
      * lower-right quadrant and check if a square with that edge delta exists
      */
-    public static int part2(String[] data) {
+    static int part2(String[] data) {
         Grid grid = new Grid(data);
         int squares = 0;
         for (int x = 0; x < grid.width(); x++) {

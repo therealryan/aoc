@@ -7,20 +7,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
-public class Day01 {
+class Day01 {
 
-    public static long part1(String[] input) {
+    static long part1(String[] input) {
         return findTripleProduct(input, counts -> Comparator.<Long, Long>comparing(counts::get).reversed());
     }
 
-    public static long part2(String[] input) {
+    static long part2(String[] input) {
         return findTripleProduct(input, counts -> Comparator.comparing(counts::get));
     }
 
-    public static long findTripleProduct(String[] input, Function<Map<Long, Long>, Comparator<Long>> order) {
+    private static long findTripleProduct(String[] input, Function<Map<Long, Long>, Comparator<Long>> order) {
         Map<Long, Long> counts = new HashMap<>();
         for (String id : input) {
-            counts.compute(Long.parseLong(id), (k, v) -> v == null ? 1 : v + 1);
+            counts.compute(Long.parseLong(id), (_, v) -> v == null ? 1 : v + 1);
         }
 
         List<Long> ids = new ArrayList<>(counts.keySet());
