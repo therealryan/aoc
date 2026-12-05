@@ -89,8 +89,8 @@ public class Day05 {
         SortedSet<Integer> pending = new TreeSet<>(minPaths.keySet());
 
         while (!pending.isEmpty()) {
-            Integer value = pending.removeFirst();
-            Integer path = minPaths.get(value);
+            int value = pending.removeFirst();
+            int path = minPaths.get(value);
             ops.forEach(op -> {
                 int nextValue = op.apply(value);
                 int nextPath = path + 1;
