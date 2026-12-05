@@ -1,6 +1,5 @@
 package dev.flowty.aoc.y26;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -73,34 +72,33 @@ public class Day05 {
     }
 
     static int part1(String data) {
-        return destinationSum(data, (path, _) -> path.size() < 3);
+        return destinationSum(data, (path, _) -> path <= 3);
     }
 
     static int part2(String data) {
         return destinationSum(data, (_, value) -> value <= 9999);
     }
 
-    private static int destinationSum(String data, BiPredicate<List<Op>, Integer> limit) {
+    private static int destinationSum(String data, BiPredicate<Integer, Integer> limit) {
         List<Op> ops = Stream.of(data.split(" "))
                 .map(OpPattern::parse)
                 .toList();
 
-        Map<Integer, List<Op>> minPaths = new TreeMap<>();
-        minPaths.put(0, new ArrayList<>());
+        Map<Integer, Integer> minPaths = new TreeMap<>();
+        minPaths.put(0, 0);
         SortedSet<Integer> pending = new TreeSet<>(minPaths.keySet());
 
         while (!pending.isEmpty()) {
             Integer value = pending.removeFirst();
-            List<Op> path = minPaths.get(value);
+            Integer path = minPaths.get(value);
             ops.forEach(op -> {
-                Integer next = op.apply(value);
-                if (limit.test(path, next)) {
-                    if ((!minPaths.containsKey(next)
-                            || minPaths.get(next).size() > path.size() + 1)) {
-                        List<Op> np = new ArrayList<>(path);
-                        np.add(op);
-                        minPaths.put(next, np);
-                        pending.add(next);
+                int nextValue = op.apply(value);
+                int nextPath = path + 1;
+                if (limit.test(nextPath, nextValue)) {
+                    if ((!minPaths.containsKey(nextValue)
+                            || minPaths.get(nextValue) > nextPath)) {
+                        minPaths.put(nextValue, nextPath);
+                        pending.add(nextValue);
                     }
                 }
             });
