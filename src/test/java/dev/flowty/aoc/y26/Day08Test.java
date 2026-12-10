@@ -27,25 +27,43 @@ class Day08Test {
     @Disabled
     @Test
     void part2() {
-        Assertions.assertEquals("hbcqvrhdnhbnvrhb", Day08.part2(DATA));
+        Assertions.assertEquals("cqvvnbhdncqhrvnb", Day08.part2(DATA));
     }
 
     @Test
     void cases() {
         test(""
                 + "Seed: 12345\n"
-                + "Password start: 4\n"
-                + "Password length: 4");
+                + "Password start: 5\n"
+                + "Password length: 8");
     }
 
     @Test
     void brute() {
         Assertions.assertEquals(
-                "12345" + "1" + "32" + "543" + "3154" + "52315",
+                "12345"
+                        + "1"
+                        + "32"
+                        + "543"
+                        + "3154"
+                        + "52315",
                 Day08.brute(Input.linesOf(""
                         + "Seed: 12345\n"
                         + "Password start: 1\n"
                         + "Password length: 20")));
+    }
+
+    @Test
+    void step() {
+        StringBuilder step = new StringBuilder();
+        StringBuilder sum = new StringBuilder();
+        for (int i = 1; i < 30; i++) {
+            step.append(Day08.step(i));
+            sum.append(Day08.stepSize(Day08.step(i)));
+        }
+
+        Assertions.assertEquals("12233344445555566666677777778", step.toString());
+        Assertions.assertEquals("011333666610101010101515151515152121212121212128", sum.toString());
     }
 
     private static void test(String data) {
